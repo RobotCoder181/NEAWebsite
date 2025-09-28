@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name = "viewport" content="width=device-width, initial-scale= 1.0">
+    <title>Home</title>
+    <link rel = "stylesheet" href= "{{ url_for ('static',filename = 'style.css')}}">
+    <link rel = "alternate" href= "{{ url_for ('static',filename = 'settings.html')}}">
+    <img src="static/logo.gif" alt="Logo" style="width:625px;height:250px;"><h1>Welcome to the home page</h1>
+    <p>Price list database</p>
+    
+    <br><br>
+
+    <style>
+      h1,p{
+        text-decoration:underline;
+        text-align: center;
+      }
+      h1{
+        left: 80px;
+        margin-left: 10px;
+        margin-right: -10px;
+      }
+
+        .button {
+          display: inline-block;
+          padding: 75px 175px;
+          font-size: 60px;
+          cursor: pointer;
+          text-align: center;
+          text-decoration: none;
+          outline: none;
+          color: #fff;
+          background-color:rgb(185, 159, 9);
+          border: none;
+          border-radius: 15px;
+          box-shadow: 0 9px #999;
+        }
+        
+        .button:hover {background-color:rgba(185, 159, 9, 0.64)}
+        
+        .button:active {
+          background-color:rgba(17, 74, 88, 0.82);
+          box-shadow: 0 10px #666;
+          transform: translateY(5px);
+        }
+        </style>
+</head>
+<body>
+    <img src="static/BlueBack.jpg" alt="Logo" style="width:55px;height:25px;"><a href="/"><button class="button">Search</button></a><img src="static/BlueBack.jpg" alt="Logo" style="width:750px;height:1px;"><a href="/settings"><button class="button">View</button></a>
+        <br><br>
+
+</body>
+</html>  

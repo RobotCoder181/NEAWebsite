@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name = "viewport" content="width=device-width, initial-scale= 1.0">
+    <title>FDE</title>
+    <link rel = "stylesheet"href= "{{ url_for ('static',filename = 'style.css')}}">
+</head>
+<style>
+    p1,h1,h2{
+        text-decoration: underline;
+        font-weight:bold;
+        padding: 10px;
+    }
+</style>
+<body>
+    <h1>Welcome to the Fetch-Decode-Execute page</h1>
+    <nav>
+        <a href="/">Home</a>
+        <a href= "/FDE">FDE</a>
+        <a href= "/processors">Processors</a>
+        <a href= "/datastructure">Data structures</a>
+    </nav>
+    <label for="page">Page progress:</label>
+    <progress id="page" max="100" value"70">70%
+    </progress>
+    <br>
+    
+    <img src="static/img_FDE.jpg" alt="Fetch-Execute cycle" style="width:500px;height:315px;"><iframe width="560" height="315" src="https://www.youtube.com/embed/VZFjMNvAFPM?si=VuZBl2PLqmhzz16d" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    <p></p>
+
+    <p1>This page is about the fetch decode execute cycle.</p1>
+    <p></p>
+
+    <iframe width="560" height="315" src="https://www.youtube.com/embed/Y4O2-ilSw-o?si=Wy--pYNKZcjf79Qd" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><iframe width="560" height="315" src="https://www.youtube.com/embed/dVi2B7fGVm4?si=VbV2XqHJrRqsbVFS" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    <p>
+    
+    <p2> The fetch decode execute cycle has 3 phases. <p></p>
+        The first phase is to fetch the instruction:</p2>
+    <h1>Fetch</h1>
+    <p3>The PC is loaded with 0. 
+    The value from the PC (0) is copied to the MAR and then the data from the MAR (0) is sent across the address bus, with the instruction to read the data sent across the control bus. 
+    The data from that location in memory (0) is sent down the data bus to the MDR and the PC is incremented by 1.
+    </p3>
+    <p></p>
+    <p2> The next phase is the decode phase where the data is decoded:</p2>
+    <h1>Decode</h1>
+    <p4>The data is sent from the MDR to the CIR where it is split into the opcode and operand. This is sent to the CU to be decoded</p4>
+    <h1>Execute</h1>
+    <p5>-If a value is being inputted the accumulator(ACC) will store the value. <p></p>
+        -If a value is being outputted it's the value in the ACC.<p></p>
+        -If a value is loaded (LDA) from RAM it'll be sent across the data bus from RAM (in the address location in the MAR) to the MDR. <p></p>
+        -If a value is to be stored (STA) it'll take the value from the ACC, send it to the MDR and then send it across the data bus to RAM (to the address location in the MAR)<p></p>
+        -If a value is being added to or subtracted from another value (ADD/SUB) 
+        -If the LMC code is to branch (BRA/BRZ/BRP) the comparison will take place in the ALU</p5>
+  
+</body>
+<br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>
+<p6> See if you have mastered this topic by writing the cycle down on a piece of paper and look when you are stuck.</p6>
+<br><br><br><br>  
+</html>

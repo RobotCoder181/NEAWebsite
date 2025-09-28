@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html>
+
+	<head>
+		<meta charset="UTF-8">
+		<meta name = "viewport" content="width=device-width, initial-scale= 1.0">
+		<title> Login </title>
+		<link rel = "stylesheet" href= "{{ url_for ('static',filename = 'style.css')}}">
+		<img src="static/logo.gif" alt="Logo" style="width:625px;height:250px;">
+		<br><h1>Welcome, please log into your account<img src="static/img_lock.jpg" alt="Lock" style="width:50px;height:50px;"></h1>
+
+	</head>
+
+		<style>
+			h1,h3,h2{
+				text-align:center;
+			}
+			p1{
+				margin-left: 1850px;
+				bottom: 50%;
+			}
+
+			h1{
+				color:white;
+				text-decoration:underline;
+			}
+
+
+			.loginbutton {
+				padding: 12px 78px;
+				font-size: 16px;
+				border-radius: 10px;
+				border: 2px solid black;
+				background-color: lime;
+			}
+
+			.loginbutton:hover {
+				text-decoration: underline;
+				color:rgb(255, 196, 0);
+			}
+
+			.regbutton {
+				padding: 12px 70px;
+				font-size: 16px;
+				border-radius: 10px;
+				border: 2px solid black;
+				background-color: yellow;
+			}
+
+			.regbutton:hover {
+				text-decoration: underline;
+				color:rgb(255, 196, 0);
+			}
+
+			.forbutton {
+				padding: 12px 78px;
+				font-size: 16px;
+				border-radius: 10px;
+				border: 2px solid black;
+				background-color: orange;
+			}
+
+			.forbutton:hover {
+				text-decoration: underline;
+				color:rgb(255, 196, 0);
+			}
+
+			/* Popup container */
+		.popup {
+		bottom: 50%%;
+		position: relative;
+		display: inline-block;
+		cursor: pointer;
+		}
+
+		/* The actual popup (appears on top) */
+		.popup .popuptext {
+		visibility: hidden;
+		width: 550px;
+		background-color: teal;
+		color: #fff;
+		text-align: center;
+		border-radius: 6px;
+		padding: 0px 10;
+		position: absolute;
+		z-index: 1;
+		bottom: -200%;
+		left: -1050%;
+		margin-left: -80px;
+		}
+
+		/* Popup arrow */
+		.popup .popuptext::after {
+		content: "";
+		position: absolute;
+		top: 20%;
+		left: 100%;
+		-webkit-transform: rotate(-90deg);
+		transform: rotate(-90deg);
+		margin-left: -200pxpx;
+		border-width: 50px;
+		border-style: solid;
+		border-color: #290 transparent transparent transparent;
+		}
+
+		/* Toggle this class when clicking on the popup container (hide and show the popup) */
+		.popup .show {
+		visibility: visible;
+		-webkit-animation: fadeIn 1s;
+		animation: fadeIn 1s
+		}
+
+		/* Add animation (fade in the popup) */
+		@-webkit-keyframes fadeIn {
+		from {opacity: 0;}
+		to {opacity: 1;}
+		}
+
+		@keyframes fadeIn {
+		from {opacity: 0;}
+		to {opacity:1 ;}
+		}
+
+		</style>
+		<p></p>
+
+		<body>
+	<form class="popup" onclick="myFunction()"><img src="static/img_settings.jpg" style="width:50px;height:50px;">
+		<span class="popuptext" id="myPopup" style= "font-weight: bold;"><br><label style = "text-decoration: underline;">Settings: </label><br><br><br><br> </span>
+		<label>Background colour: </label><input type="color" id="color-picker"><br><br>
+		<div><input type="button" value="Close"  onclick="closeSelf();"/></div>
+	</form>
+		<script>
+			// When the user clicks on <div>, open the popup
+			function myFunction() {
+			var popup = document.getElementById("myPopup");
+			popup.classList.toggle("show");
+			}
+			let color = document.getElementById("color-picker")
+
+			color.addEventListener("change",() => document.body.style.backgroundColor = color.value)
+
+			</script>
+			<script src="https://ajax.googleapis.com/ajax/libs/jquery/1.4.2/jquery.min.js"></script>
+
+
+			<h3><label for="usr"><b >Username:</b></label>
+			<input type="text" placeholder="Enter Username" name="usr" required><img src="static/BlueBack.jpg" alt="Logo" style="width:5px;height:25px;">
+
+			<>
+			<label for="psw"><b>Password:</b></label>
+				<input type="password" placeholder="Enter Password" name="psw" required></h3>
+
+			<p></p>
+
+			<h2><a href = "/home"><button class = "loginbutton">Log in</button></a>
+
+			<p>
+			<a href = "/register"><button class = "regbutton">Register</button></a>
+			<br>
+			<a href = "/forgot"><button class = "forbutton">Forgot password?</button></a>
+			</p></h2>
+		 
+		</div>
+
+	</body>
+
+</html>

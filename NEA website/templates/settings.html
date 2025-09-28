@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="UTF-8">
+    <meta name = "viewport" content="width=device-width, initial-scale= 1.0">
+    <link rel = "stylesheet" href= "{{ url_for ('static',filename = 'style.css')}}">
+    <title> Login </title>
+	<p1><form class="popup" onclick="myFunction()"><img src="static/img_settings.jpg" style="width:50px;height:50px;">
+		<span class="popuptext" id="myPopup" style= "font-weight: bold;"><br><label style = "text-decoration: underline;">Settings: </label><br><br><br><br>
+			<label for="bgColor">Background colour: </label><input type="color" id="color-picker"><br><br>
+		<label>Change text size: </label> <input type="button" value="Increase" class="increaseFont"></input>
+ 		<input type="button" value="Decrease" class="decreaseFont"></input>
+		</div><br><br><br>
+		<div><input type="button" value="Close"  onclick="closeSelf();"/></div>
+		</form></p1>
+
+    <link rel = "stylesheet" href= "{{ url_for ('static',filename = 'style.css')}}">
+
+
+        <script>
+            // When the user clicks on <div>, open the popup
+            function myFunction() {
+            var popup = document.getElementById("myPopup");
+            popup.classList.toggle("show");
+            }
+            let color = document.getElementById("color-picker")
+    
+            color.addEventListener("change",() => document.body.style.backgroundColor = color.value)
+    
+        </script>
+
+        <style>
+            h1,h3,h2{
+			text-align:center;
+		}
+		p1{
+			margin-left: 1850px;
+			bottom: 50%;
+		}
+
+		h1{
+			color:white;
+			text-decoration:underline;
+		}
+
+        /* Popup container */
+        .popup {
+        position: relative;
+        display: inline-block;
+        cursor: pointer;
+        }
+    
+        /* The actual popup (appears on top) */
+        .popup .popuptext {
+        visibility: hidden;
+        width: 200px;
+        background-color: teal;
+        color: #fff;
+        text-align: center;
+        border-radius: 6px;
+        padding: 100px 0;
+        position: absolute;
+        z-index: 1;
+        bottom: -350%;
+        left: -500%;
+        margin-left: -80px;
+        }
+    
+        /* Popup arrow */
+        .popup .popuptext::after {
+        content: "";
+        position: absolute;
+        top: 50%;
+        left: 100%;
+        margin-left: -5px;
+        border-width: 5px;
+        border-style: solid;
+        border-color: #555 transparent transparent transparent;
+        }
+    
+        /* Toggle this class when clicking on the popup container (hide and show the popup) */
+        .popup .show {
+        visibility: visible;
+        -webkit-animation: fadeIn 1s;
+        animation: fadeIn 1s
+        }
+    
+        /* Add animation (fade in the popup) */
+        @-webkit-keyframes fadeIn {
+        from {opacity: 0;}
+        to {opacity: 1;}
+        }
+    
+        @keyframes fadeIn {
+        from {opacity: 0;}
+        to {opacity:1 ;}
+        }
+    
+        </style>
+
+    </div>
+
+    <div ><input type="button" value="increase" class="increaseFont"></input></div>
+    <div><input type="button" value="decrease" class="decreaseFont"></input></div>
+    
+    <script type="text/javascript">
+    $(document).ready(function(){
+     $(".increaseFont,.decreaseFont").click(function(){
+     var type=  $(this).val();
+      var curFontSize = $('.data').css('font-size');
+      if(type=='increase'){
+       $('.data').css('font-size', parseInt(curFontSize)+1);
+       }
+      else{
+       $('.data').css('font-size', parseInt(curFontSize)-1);
+      }
+    
+        });
+    
+    
+    });
+    </script>
+    <h2><a href = "/"><button class = "loginbutton">Log in</button></a>

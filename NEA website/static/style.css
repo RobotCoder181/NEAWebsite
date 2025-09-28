@@ -1,0 +1,37 @@
+/* Basic styles for the flask website */
+<link rel = "stylesheet" href= "{{ url_for ('templates',filename = 'settings.html)}}">
+body {
+    font-family: Arial, sans-serif;
+    background-color:bgColor !important;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color:rgb(1,117, 199);
+    margin: 0;
+    padding: 0;
+    
+}
+
+
+
+nav{
+    background-color: rgb(177, 0, 44);
+    padding: 10px;
+    text-align:center;
+}
+
+nav a {
+    color:rgb(255, 123, 0);
+    padding: 10px;
+    text-decoration: none;
+    font-weight:bold;
+}
+
+a:hover {
+    text-decoration: underline;
+    color:rgb(255, 196, 0);
+  }
+

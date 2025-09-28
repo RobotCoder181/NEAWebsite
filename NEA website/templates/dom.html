@@ -1,0 +1,21 @@
+<HTML>
+
+    <body>
+        <p>This shows a p tag being manipulated</p>
+        
+        <p id="status">true</p>
+        <button onclick="toggleStatus()">Toggle</button>
+
+    </body> 
+    <script>
+        function toggleStatus() {
+            let statusElement = document.getElementById("status");
+            let currentStatus = statusElement.textContent;
+            if (currentStatus === "true"){
+                statusElement.textContent = "false";
+            } else {
+                statusElement.textContent = "true";
+            }
+        }
+    </script>
+</HTML>
